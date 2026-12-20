@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -16,8 +17,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+
 <style>
-/* Central home-screen emblem only. The header logo is left untouched. */
+/* CENTRAL ULTRON EMBLEM */
 #home .emblem {
   position: relative;
   display: block;
@@ -27,6 +29,7 @@
   flex: none;
   overflow: visible;
 }
+
 #home .emblem > svg,
 #home .emblem > img {
   position: absolute;
@@ -35,90 +38,168 @@
   width: 100%;
   height: 100%;
 }
+
 #home .emblem > img {
   object-fit: contain;
   padding: 0;
 }
 </style>
 </head>
+
 <body>
 <div id="app" data-state="online">
-  <header class="top">
-    <div class="tag"><i class="bar"></i><span>ULTRON</span></div>
-    <button class="status" id="btnMenu" type="button" aria-label="Open settings">
-      <span id="statusText">SYSTEM ONLINE</span><i class="dot"></i>
-    </button>
-  </header>
-  <main>
-    <section id="home">
-      <div class="emblem">
-        <svg viewBox="0 0 400 400" aria-hidden="true">
-          <g fill="none">
-            <line x1="200" y1="0" x2="200" y2="36" stroke="#4a4a4a"/>
-            <line x1="200" y1="364" x2="200" y2="400" stroke="#4a4a4a"/>
-            <circle cx="200" cy="200" r="182" stroke="#333" stroke-width="1.2"/>
-            <circle cx="200" cy="200" r="152" stroke="#5a5a5a" stroke-width="1.4"/>
-            <g stroke="#D71920" stroke-width="2.4">
-              <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(29 200 200)"/>
-              <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(119 200 200)"/>
-              <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(209 200 200)"/>
-              <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(299 200 200)"/>
-              <circle cx="200" cy="200" r="136" pathLength="360" stroke-dasharray="48 312" transform="rotate(-24 200 200)"/>
-              <circle cx="200" cy="200" r="136" pathLength="360" stroke-dasharray="48 312" transform="rotate(156 200 200)"/>
-            </g>
-            <g stroke="#7a7a7a" stroke-width="6">
-              <circle cx="200" cy="200" r="164" pathLength="360" stroke-dasharray="44 316" transform="rotate(248 200 200)"/>
-              <circle cx="200" cy="200" r="164" pathLength="360" stroke-dasharray="44 316" transform="rotate(68 200 200)"/>
-            </g>
-          </g>
-        </svg>
-        <img src="icon-512.png" alt="ULTRON" />
-      </div>
-      <h1 class="word">ULTRON</h1>
-      <p class="sub"><i></i><span>STARK INDUSTRY</span><i></i></p>
-    </section>
 
-    <section id="chat" aria-live="polite"><div id="log"></div></section>
-  </main>
-  <footer>
-    <form id="cmd" autocomplete="off">
-      <div class="in">
-        <span class="prompt" aria-hidden="true">&gt;_</span>
-        <input id="inp" type="text" placeholder="Awaiting command..." enterkeyhint="send" aria-label="Command">
-        <button type="button" id="mic" class="ib" aria-label="Voice input">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
-        </button>
-        <button type="submit" id="send" class="ib red" aria-label="Send">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-    </form>
-    <svg class="base" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="none" stroke="#444" stroke-width="1">
-        <path d="M0 6H130M280 6H400"/>
-        <path d="M60 15H150L160 3H240L250 15H340"/>
-      </g>
-      <path d="M186 14H214L212 17H184Z" fill="#D71920"/>
-    </svg>
-  </footer>
-  <aside id="settings" aria-hidden="true">
-    <div class="sheet">
-      <div class="sh-head"><h2>Settings</h2><button type="button" id="btnClose" class="x" aria-label="Close settings">&times;</button></div>
-      <h3>Connection</h3>
-      <div class="row"><span>Chat</span><span class="v" id="sChat">Checking…</span></div>
-      <div class="row"><span>Voice</span><span class="v" id="sVoice">Checking…</span></div>
-      <div class="row" id="codeRow" hidden><span>Access code</span><input id="code" type="password" autocomplete="off" placeholder="Enter code"></div>
-      <p class="note">API keys and the voice ID live in the server's .env file, so they never reach this device.</p>
-      <h3>Voice playback</h3>
-      <label class="row"><span>Speak replies automatically</span><input type="checkbox" id="autoSpeak" class="sw"></label>
-      <div class="row"><span>Current playback</span><button type="button" class="btn" id="btnStop">Stop speech</button></div>
-      <h3>Conversation</h3>
-      <div class="row"><span>Current conversation</span><button type="button" class="btn" id="btnNew">New</button></div>
-      <div id="hist"></div>
-      <div class="row"><span>Delete everything</span><button type="button" class="btn danger" id="btnClear">Clear history</button></div>
+<header class="top">
+  <div class="tag"><i class="bar"></i><span>ULTRON</span></div>
+  <button class="status" id="btnMenu" type="button" aria-label="Open settings">
+    <span id="statusText">SYSTEM ONLINE</span><i class="dot"></i>
+  </button>
+</header>
+
+<main>
+  <section id="home">
+
+    <div class="emblem">
+
+      <svg viewBox="0 0 400 400" aria-hidden="true"
+      style="width:100%;height:100%;position:absolute;inset:0">
+
+        <g fill="none">
+          <line x1="200" y1="0" x2="200" y2="36" stroke="#4a4a4a"/>
+          <line x1="200" y1="364" x2="200" y2="400" stroke="#4a4a4a"/>
+
+          <circle cx="200" cy="200" r="182" stroke="#333" stroke-width="1.2"/>
+          <circle cx="200" cy="200" r="152" stroke="#5a5a5a" stroke-width="1.4"/>
+
+          <g stroke="#D71920" stroke-width="2.4">
+            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(29 200 200)"/>
+            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(119 200 200)"/>
+            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(209 200 200)"/>
+            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(299 200 200)"/>
+
+            <circle cx="200" cy="200" r="136" pathLength="360" stroke-dasharray="48 312" transform="rotate(-24 200 200)"/>
+            <circle cx="200" cy="200" r="136" pathLength="360" stroke-dasharray="48 312" transform="rotate(156 200 200)"/>
+          </g>
+
+          <g stroke="#7a7a7a" stroke-width="6">
+            <circle cx="200" cy="200" r="164" pathLength="360" stroke-dasharray="44 316" transform="rotate(248 200 200)"/>
+            <circle cx="200" cy="200" r="164" pathLength="360" stroke-dasharray="44 316" transform="rotate(68 200 200)"/>
+          </g>
+        </g>
+      </svg>
+
+      <img src="icon-512.png" alt="ULTRON">
+
     </div>
-  </aside>
+
+    <h1 class="word">ULTRON</h1>
+    <p class="sub"><i></i><span>STARK INDUSTRY</span><i></i></p>
+
+  </section>
+
+  <section id="chat" aria-live="polite">
+    <div id="log"></div>
+  </section>
+</main>
+
+<footer>
+  <form id="cmd" autocomplete="off">
+    <div class="in">
+      <span class="prompt" aria-hidden="true">&gt;_</span>
+
+      <input id="inp" type="text"
+      placeholder="Awaiting command..."
+      enterkeyhint="send"
+      aria-label="Command">
+
+      <button type="button" id="mic" class="ib" aria-label="Voice input">
+        <svg viewBox="0 0 24 24" width="20" height="20"
+        fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="9" y="3" width="6" height="11" rx="3"/>
+          <path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+        </svg>
+      </button>
+
+      <button type="submit" id="send" class="ib red" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="20" height="20"
+        fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M4 12h14M13 6l6 6-6 6"/>
+        </svg>
+      </button>
+    </div>
+  </form>
+
+  <svg class="base" viewBox="0 0 400 22"
+  preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#444" stroke-width="1">
+      <path d="M0 6H130M280 6H400"/>
+      <path d="M60 15H150L160 3H240L250 15H340"/>
+    </g>
+    <path d="M186 14H214L212 17H184Z" fill="#D71920"/>
+  </svg>
+</footer>
+
+<aside id="settings" aria-hidden="true">
+  <div class="sheet">
+
+    <div class="sh-head">
+      <h2>Settings</h2>
+      <button type="button" id="btnClose" class="x" aria-label="Close settings">&times;</button>
+    </div>
+
+    <h3>Connection</h3>
+
+    <div class="row">
+      <span>Chat</span>
+      <span class="v" id="sChat">Checking…</span>
+    </div>
+
+    <div class="row">
+      <span>Voice</span>
+      <span class="v" id="sVoice">Checking…</span>
+    </div>
+
+    <div class="row" id="codeRow" hidden>
+      <span>Access code</span>
+      <input id="code" type="password" autocomplete="off" placeholder="Enter code">
+    </div>
+
+    <p class="note">
+      API keys and the voice ID live in the server's .env file, so they never reach this device.
+    </p>
+
+    <h3>Voice playback</h3>
+
+    <label class="row">
+      <span>Speak replies automatically</span>
+      <input type="checkbox" id="autoSpeak" class="sw">
+    </label>
+
+    <div class="row">
+      <span>Current playback</span>
+      <button type="button" class="btn" id="btnStop">Stop speech</button>
+    </div>
+
+    <h3>Conversation</h3>
+
+    <div class="row">
+      <span>Current conversation</span>
+      <button type="button" class="btn" id="btnNew">New</button>
+    </div>
+
+    <div id="hist"></div>
+
+    <div class="row">
+      <span>Delete everything</span>
+      <button type="button" class="btn danger" id="btnClear">Clear history</button>
+    </div>
+
+  </div>
+</aside>
+
 </div>
+
 <script src="app.js"></script>
 </body>
 </html>
+
