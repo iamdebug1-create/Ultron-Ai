@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -16,11 +17,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+</style>
 </head>
 <body>
 <div id="app" data-state="online">
+
   <header class="top">
-    <div class="tag"><i class="bar"></i><span>ULTRON</span></div>
+    <div class="tag">
+      <img src="icon-192.png" class="brand-logo" alt="ULTRON">
+      <span>ULTRON</span>
+    </div>
     <button class="status" id="btnMenu" type="button" aria-label="Open settings">
       <span id="statusText">SYSTEM ONLINE</span><i class="dot"></i>
     </button>
@@ -81,8 +95,8 @@
     </form>
     <svg class="base" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
       <g fill="none" stroke="#444" stroke-width="1" vector-effect="non-scaling-stroke">
-        <path d="M0 6H130M280 6H400" vector-effect="non-scaling-stroke"/>
-        <path d="M60 15H150L160 3H240L250 15H340" vector-effect="non-scaling-stroke"/>
+        <path d="M0 6H130M280 6H400"/>
+        <path d="M60 15H150L160 3H240L250 15H340"/>
       </g>
       <path d="M186 14H214L212 17H184Z" fill="#D71920"/>
     </svg>
