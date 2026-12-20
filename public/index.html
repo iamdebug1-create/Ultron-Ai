@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ULTRON">
+<title>ULTRON</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-state="online">
+
+  <header class="top">
+    <div class="tag"><i class="bar"></i><span>ULTRON</span></div>
+    <button class="status" id="btnMenu" type="button" aria-label="Open settings">
+      <span id="statusText">SYSTEM ONLINE</span><i class="dot"></i>
+    </button>
+  </header>
+
+  <main>
+    <section id="home">
+      <svg class="emblem" viewBox="0 0 400 400" aria-hidden="true">
+        <defs><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+        <g fill="none">
+          <line x1="200" y1="0" x2="200" y2="36" stroke="#4a4a4a"/>
+          <line x1="200" y1="364" x2="200" y2="400" stroke="#4a4a4a"/>
+          <circle cx="200" cy="200" r="182" stroke="#333" stroke-width="1.2"/>
+          <circle cx="200" cy="200" r="152" stroke="#5a5a5a" stroke-width="1.4"/>
+          <g stroke="#D71920" stroke-width="2.4">
+            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(29 200 200)"/>
+            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(119 200 200)"/>
+            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(209 200 200)"/>
+            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(299 200 200)"/>
+            <circle cx="200" cy="200" r="136" pathLength="360" stroke-dasharray="48 312" transform="rotate(-24 200 200)"/>
+            <circle cx="200" cy="200" r="136" pathLength="360" stroke-dasharray="48 312" transform="rotate(156 200 200)"/>
+          </g>
+          <g stroke="#7a7a7a" stroke-width="6">
+            <circle cx="200" cy="200" r="164" pathLength="360" stroke-dasharray="44 316" transform="rotate(248 200 200)"/>
+            <circle cx="200" cy="200" r="164" pathLength="360" stroke-dasharray="44 316" transform="rotate(68 200 200)"/>
+          </g>
+        </g>
+        <path d="M200 120 L236 128 L258 158 L284 184 L276 226 L246 262 L226 298 L200 304 L174 298 L154 262 L124 226 L116 184 L142 158 L164 128 Z" fill="#7a7a7a"/>
+        <path d="M186 120 L214 120 L211 156 L189 156 Z" fill="#000"/>
+        <path d="M200 156 L200 300" stroke="#000" stroke-width="3" fill="none"/>
+        <path d="M142 158 L168 190 M258 158 L232 190 M150 226 L176 214 M250 226 L224 214 M176 262 L200 250 L224 262" stroke="#000" stroke-width="2.5" fill="none"/>
+        <path d="M164 128 L176 150 L166 188 M236 128 L224 150 L234 188" stroke="#555" stroke-width="2" fill="none"/>
+        <g class="halo" filter="url(#glow)">
+          <polygon points="152,206 192,216 184,230 150,214" fill="#D71920"/>
+          <polygon points="248,206 208,216 216,230 250,214" fill="#D71920"/>
+        </g>
+        <polygon points="152,206 192,216 184,230 150,214" fill="#ff3434"/>
+        <polygon points="248,206 208,216 216,230 250,214" fill="#ff3434"/>
+      </svg>
+      <h1 class="word">ULTRON</h1>
+      <p class="sub"><i></i><span>J.A.R.V.I.S. 2.0</span><i></i></p>
+    </section>
+    <section id="chat" aria-live="polite"><div id="log"></div></section>
+  </main>
+
+  <footer>
+    <form id="cmd" autocomplete="off">
+      <div class="in">
+        <span class="prompt" aria-hidden="true">&gt;_</span>
+        <input id="inp" type="text" placeholder="Awaiting command..." enterkeyhint="send" aria-label="Command">
+        <button type="button" id="mic" class="ib" aria-label="Voice input">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <button type="submit" id="send" class="ib red" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </form>
+    <svg class="base" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#444" stroke-width="1" vector-effect="non-scaling-stroke">
+        <path d="M0 6H130M280 6H400" vector-effect="non-scaling-stroke"/>
+        <path d="M60 15H150L160 3H240L250 15H340" vector-effect="non-scaling-stroke"/>
+      </g>
+      <path d="M186 14H214L212 17H184Z" fill="#D71920"/>
+    </svg>
+  </footer>
+
+  <aside id="settings" aria-hidden="true">
+    <div class="sheet">
+      <div class="sh-head"><h2>Settings</h2><button type="button" id="btnClose" class="x" aria-label="Close settings">&times;</button></div>
+
+      <h3>Connection</h3>
+      <div class="row"><span>Chat</span><span class="v" id="sChat">Checking…</span></div>
+      <div class="row"><span>Voice</span><span class="v" id="sVoice">Checking…</span></div>
+      <div class="row" id="codeRow" hidden><span>Access code</span><input id="code" type="password" autocomplete="off" placeholder="Enter code"></div>
+      <p class="note">API keys and the voice ID live in the server's .env file, so they never reach this device.</p>
+
+      <h3>Voice playback</h3>
+      <label class="row"><span>Speak replies automatically</span><input type="checkbox" id="autoSpeak" class="sw"></label>
+      <div class="row"><span>Current playback</span><button type="button" class="btn" id="btnStop">Stop speech</button></div>
+
+      <h3>Conversation</h3>
+      <div class="row"><span>Current conversation</span><button type="button" class="btn" id="btnNew">New</button></div>
+      <div id="hist"></div>
+      <div class="row"><span>Delete everything</span><button type="button" class="btn danger" id="btnClear">Clear history</button></div>
+    </div>
+  </aside>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
