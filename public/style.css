@@ -94,3 +94,10 @@ h3{margin:26px 0 4px;font-weight:400;font-size:12px;letter-spacing:.3em;color:va
 .hist .d{flex:none;color:var(--g3)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
