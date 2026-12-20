@@ -18,12 +18,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.brand-logo {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
+.emblem {
   display: block;
-  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
 }
 </style>
 </head>
@@ -31,10 +31,7 @@
 <div id="app" data-state="online">
 
   <header class="top">
-    <div class="tag">
-      <img src="icon-192.png" class="brand-logo" alt="ULTRON">
-      <span>ULTRON</span>
-    </div>
+    <div class="tag"><i class="bar"></i><span>ULTRON</span></div>
     <button class="status" id="btnMenu" type="button" aria-label="Open settings">
       <span id="statusText">SYSTEM ONLINE</span><i class="dot"></i>
     </button>
@@ -42,41 +39,34 @@
 
   <main>
     <section id="home">
-      <svg class="emblem" viewBox="0 0 400 400" aria-hidden="true">
-        <defs><filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-        <g fill="none">
-          <line x1="200" y1="0" x2="200" y2="36" stroke="#4a4a4a"/>
-          <line x1="200" y1="364" x2="200" y2="400" stroke="#4a4a4a"/>
-          <circle cx="200" cy="200" r="182" stroke="#333" stroke-width="1.2"/>
-          <circle cx="200" cy="200" r="152" stroke="#5a5a5a" stroke-width="1.4"/>
-          <g stroke="#D71920" stroke-width="2.4">
-            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(29 200 200)"/>
-            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(119 200 200)"/>
-            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(209 200 200)"/>
-            <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(299 200 200)"/>
-            <circle cx="200" cy="200" r="136" pathLength="360" stroke-dasharray="48 312" transform="rotate(-24 200 200)"/>
-            <circle cx="200" cy="200" r="136" pathLength="360" stroke-dasharray="48 312" transform="rotate(156 200 200)"/>
+      <div class="emblem">
+        <svg viewBox="0 0 400 400" aria-hidden="true" style="width:100%;height:100%;position:absolute;inset:0">
+          <g fill="none">
+            <line x1="200" y1="0" x2="200" y2="36" stroke="#4a4a4a"/>
+            <line x1="200" y1="364" x2="200" y2="400" stroke="#4a4a4a"/>
+            <circle cx="200" cy="200" r="182" stroke="#333" stroke-width="1.2"/>
+            <circle cx="200" cy="200" r="152" stroke="#5a5a5a" stroke-width="1.4"/>
+            <g stroke="#D71920" stroke-width="2.4">
+              <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(29 200 200)"/>
+              <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(119 200 200)"/>
+              <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(209 200 200)"/>
+              <circle cx="200" cy="200" r="172" pathLength="360" stroke-dasharray="32 328" transform="rotate(299 200 200)"/>
+              <circle cx="200" cy="200" r="136" pathLength="360" stroke-dasharray="48 312" transform="rotate(-24 200 200)"/>
+              <circle cx="200" cy="200" r="136" pathLength="360" stroke-dasharray="48 312" transform="rotate(156 200 200)"/>
+            </g>
+            <g stroke="#7a7a7a" stroke-width="6">
+              <circle cx="200" cy="200" r="164" pathLength="360" stroke-dasharray="44 316" transform="rotate(248 200 200)"/>
+              <circle cx="200" cy="200" r="164" pathLength="360" stroke-dasharray="44 316" transform="rotate(68 200 200)"/>
+            </g>
           </g>
-          <g stroke="#7a7a7a" stroke-width="6">
-            <circle cx="200" cy="200" r="164" pathLength="360" stroke-dasharray="44 316" transform="rotate(248 200 200)"/>
-            <circle cx="200" cy="200" r="164" pathLength="360" stroke-dasharray="44 316" transform="rotate(68 200 200)"/>
-          </g>
-        </g>
-        <path d="M200 120 L236 128 L258 158 L284 184 L276 226 L246 262 L226 298 L200 304 L174 298 L154 262 L124 226 L116 184 L142 158 L164 128 Z" fill="#7a7a7a"/>
-        <path d="M186 120 L214 120 L211 156 L189 156 Z" fill="#000"/>
-        <path d="M200 156 L200 300" stroke="#000" stroke-width="3" fill="none"/>
-        <path d="M142 158 L168 190 M258 158 L232 190 M150 226 L176 214 M250 226 L224 214 M176 262 L200 250 L224 262" stroke="#000" stroke-width="2.5" fill="none"/>
-        <path d="M164 128 L176 150 L166 188 M236 128 L224 150 L234 188" stroke="#555" stroke-width="2" fill="none"/>
-        <g class="halo" filter="url(#glow)">
-          <polygon points="152,206 192,216 184,230 150,214" fill="#D71920"/>
-          <polygon points="248,206 208,216 216,230 250,214" fill="#D71920"/>
-        </g>
-        <polygon points="152,206 192,216 184,230 150,214" fill="#ff3434"/>
-        <polygon points="248,206 208,216 216,230 250,214" fill="#ff3434"/>
-      </svg>
+        </svg>
+        <img src="icon-512.png" alt="ULTRON" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:24%;box-sizing:border-box;">
+      </div>
+
       <h1 class="word">ULTRON</h1>
       <p class="sub"><i></i><span>J.A.R.V.I.S. 2.0</span><i></i></p>
     </section>
+
     <section id="chat" aria-live="polite"><div id="log"></div></section>
   </main>
 
@@ -93,8 +83,9 @@
         </button>
       </div>
     </form>
+
     <svg class="base" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="none" stroke="#444" stroke-width="1" vector-effect="non-scaling-stroke">
+      <g fill="none" stroke="#444" stroke-width="1">
         <path d="M0 6H130M280 6H400"/>
         <path d="M60 15H150L160 3H240L250 15H340"/>
       </g>
@@ -127,3 +118,4 @@
 <script src="app.js"></script>
 </body>
 </html>
+
