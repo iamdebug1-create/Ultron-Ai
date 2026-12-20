@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -18,29 +17,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-.emblem {
+/* Central home-screen emblem only. The header logo is left untouched. */
+#home .emblem {
+  position: relative;
+  display: block;
+  width: min(78vw, 340px, 42dvh);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex: none;
+  overflow: visible;
+}
+#home .emblem > svg,
+#home .emblem > img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+}
+#home .emblem > img {
   object-fit: contain;
-  position: relative;
+  padding: 0;
 }
 </style>
 </head>
 <body>
 <div id="app" data-state="online">
-
   <header class="top">
     <div class="tag"><i class="bar"></i><span>ULTRON</span></div>
     <button class="status" id="btnMenu" type="button" aria-label="Open settings">
       <span id="statusText">SYSTEM ONLINE</span><i class="dot"></i>
     </button>
   </header>
-
   <main>
     <section id="home">
       <div class="emblem">
-        <svg viewBox="0 0 400 400" aria-hidden="true" style="width:100%;height:100%;position:absolute;inset:0">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
           <g fill="none">
             <line x1="200" y1="0" x2="200" y2="36" stroke="#4a4a4a"/>
             <line x1="200" y1="364" x2="200" y2="400" stroke="#4a4a4a"/>
@@ -60,16 +72,14 @@
             </g>
           </g>
         </svg>
-        <img src="icon-512.png" alt="ULTRON" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:24%;box-sizing:border-box;">
+        <img src="icon-512.png" alt="ULTRON" />
       </div>
-
       <h1 class="word">ULTRON</h1>
       <p class="sub"><i></i><span>STARK INDUSTRY</span><i></i></p>
     </section>
 
     <section id="chat" aria-live="polite"><div id="log"></div></section>
   </main>
-
   <footer>
     <form id="cmd" autocomplete="off">
       <div class="in">
@@ -83,7 +93,6 @@
         </button>
       </div>
     </form>
-
     <svg class="base" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true">
       <g fill="none" stroke="#444" stroke-width="1">
         <path d="M0 6H130M280 6H400"/>
@@ -92,30 +101,24 @@
       <path d="M186 14H214L212 17H184Z" fill="#D71920"/>
     </svg>
   </footer>
-
   <aside id="settings" aria-hidden="true">
     <div class="sheet">
       <div class="sh-head"><h2>Settings</h2><button type="button" id="btnClose" class="x" aria-label="Close settings">&times;</button></div>
-
       <h3>Connection</h3>
       <div class="row"><span>Chat</span><span class="v" id="sChat">Checking…</span></div>
       <div class="row"><span>Voice</span><span class="v" id="sVoice">Checking…</span></div>
       <div class="row" id="codeRow" hidden><span>Access code</span><input id="code" type="password" autocomplete="off" placeholder="Enter code"></div>
       <p class="note">API keys and the voice ID live in the server's .env file, so they never reach this device.</p>
-
       <h3>Voice playback</h3>
       <label class="row"><span>Speak replies automatically</span><input type="checkbox" id="autoSpeak" class="sw"></label>
       <div class="row"><span>Current playback</span><button type="button" class="btn" id="btnStop">Stop speech</button></div>
-
       <h3>Conversation</h3>
       <div class="row"><span>Current conversation</span><button type="button" class="btn" id="btnNew">New</button></div>
       <div id="hist"></div>
       <div class="row"><span>Delete everything</span><button type="button" class="btn danger" id="btnClear">Clear history</button></div>
     </div>
   </aside>
-
 </div>
 <script src="app.js"></script>
 </body>
 </html>
-
